@@ -4,6 +4,7 @@ import net.minecraft.nbt.DoubleTag
 import net.minecraft.nbt.ListTag
 import net.minecraft.util.Mth
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.ai.behavior.SetWalkTargetAwayFrom.pos
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.phys.AABB
@@ -29,6 +30,9 @@ public object PositionHelpers {
         getRandomSphericalPositions(entity.position(), radius, numPoints, action)
     }
 
+    @JvmStatic
+    public fun Vec3.addY(y: Double): Vec3 = this.add(0.0, y, 0.0)
+
     public fun getRandomSphericalPositionsList(position: Vec3, radius: Double, numPoints: Int): List<Vec3> = buildList {
         getRandomSphericalPositions(position, radius, numPoints) { add(it) }
     }
@@ -38,6 +42,12 @@ public object PositionHelpers {
         for (d0 in pNumbers) tagList.add(DoubleTag.valueOf(d0))
         return tagList
     }
+
+    public fun Vec3.randomXY(yDouble: Double, factor: Float): Vec3 = add(
+        ((Random.nextFloat() - 0.5f) * factor).toDouble(),
+        yDouble,
+        ((Random.nextFloat() - 0.5f) * factor).toDouble()
+    )
 
     public inline fun getOuterRingOfRadius(position: Vec3, radius: Double, points: Int, action: (Vec3) -> Unit) {
         val stepSize = 2 * PI / points

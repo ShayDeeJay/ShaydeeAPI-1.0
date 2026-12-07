@@ -1,7 +1,5 @@
 package org.shaydee.shaydeeapi.helpers
 
-import net.minecraft.commands.arguments.CompoundTagArgument.compoundTag
-import net.minecraft.core.SectionPos.z
 import net.minecraft.core.particles.ParticleOptions
 import net.minecraft.core.particles.ParticleType
 import net.minecraft.nbt.CompoundTag
@@ -9,7 +7,6 @@ import net.minecraft.nbt.ListTag
 import net.minecraft.nbt.Tag
 import net.minecraft.network.protocol.Packet
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket
-import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.entity.LivingEntity
@@ -41,10 +38,12 @@ public object ParticleHelpers {
         size: Float,
         colourPrimary: Int,
         colourSecondary: Int,
+        fade: Boolean
     ): GenericParticleOption = GenericParticleOption(
         ShaydeeAPIReg.MAGIC,
         colourPrimary,
         colourSecondary,
+        fade,
         lifetime,
         size,
         false,
@@ -60,6 +59,7 @@ public object ParticleHelpers {
         speed: Double,
         colourPrimary: Int = 0,
         colourFade: Int = 0,
+        fade: Boolean = false,
         size: Float = 1F,
         staticSize: Boolean = false,
         animation: Int = ParticleStore.STANDARD
@@ -67,6 +67,7 @@ public object ParticleHelpers {
         particleType,
         colourPrimary,
         colourFade,
+        fade,
         lifetime,
         size,
         staticSize,
@@ -80,6 +81,7 @@ public object ParticleHelpers {
         particleType: ParticleType<*>,
         colourPrimary: Int,
         colourFade: Int,
+        fade: Boolean,
         lifetime: Int,
         size: Float,
         staticSize: Boolean,
@@ -88,6 +90,7 @@ public object ParticleHelpers {
         particleType,
         colourPrimary,
         colourFade,
+        fade,
         lifetime,
         size,
         staticSize,
@@ -103,10 +106,12 @@ public object ParticleHelpers {
         size: Float,
         colourPrimary: Int = 0,
         colourSecondary: Int = 0,
+        fade: Boolean
     ): GenericParticleOption = GenericParticleOption(
         particleType,
         colourPrimary,
         colourSecondary,
+        fade,
         lifetime,
         size,
         false,
@@ -122,11 +127,13 @@ public object ParticleHelpers {
         size: Float,
         colourPrimary: Int,
         colourSecondary: Int,
+        fade: Boolean,
         setStaticSize: Boolean,
     ): GenericParticleOption = GenericParticleOption(
         particleType,
         colourPrimary,
         colourSecondary,
+        fade,
         lifetime,
         size,
         setStaticSize,
@@ -197,12 +204,13 @@ public object ParticleHelpers {
         colour2: Int,
         lifetime: Int,
         size: Float,
+        fade: Boolean,
         speed: Double = 1.0,
     ): ParticleOptions {
-        val generic = genericParticle(ShaydeeAPIReg.GENERIC, colour1, colour2, lifetime, size, false, speed)
-        val magic = genericParticle(ShaydeeAPIReg.MAGIC, colour1, colour2, lifetime, size, false, speed)
-        val soft = genericParticle(ShaydeeAPIReg.SOFT, colour1, colour2, lifetime, size, false, speed)
-        val square = genericParticle(ShaydeeAPIReg.SQUARE, colour1, colour2, lifetime, size, false, speed)
+        val generic = genericParticle(ShaydeeAPIReg.GENERIC, colour1, colour2, fade, lifetime, size, false, speed)
+        val magic = genericParticle(ShaydeeAPIReg.MAGIC, colour1, colour2, fade, lifetime, size, false, speed)
+        val soft = genericParticle(ShaydeeAPIReg.SOFT, colour1, colour2, fade, lifetime, size, false, speed)
+        val square = genericParticle(ShaydeeAPIReg.SQUARE, colour1, colour2, fade, lifetime, size, false, speed)
 
         val collectTypes = listOf(generic, magic, soft, square)
         return collectTypes.random()
@@ -259,7 +267,8 @@ public object ParticleHelpers {
         particleOptions: ParticleType<*>,
         pos: Vec3,
         colour: Int = 0,
-        fade: Int = colour,
+        colourFade: Int = colour,
+        fadeOut: Boolean = false,
         lifetime: Int = 30,
         size: Float = 1F,
         speed: Double = 0.3,
@@ -274,7 +283,8 @@ public object ParticleHelpers {
             val generic = GenericParticleOption(
                 pType = particleOptions,
                 colour = colour,
-                fade = fade,
+                fade = colourFade,
+                fadeOut = fadeOut,
                 lifetime = lifetime,
                 size = size,
                 setStaticSize = staticSize,
@@ -321,7 +331,8 @@ public object ParticleHelpers {
         particleType: ParticleType<*>,
         position: Vec3,
         colour: Int = 0,
-        fade: Int = colour,
+        colourFade: Int = colour,
+        fadeOut: Boolean = false,
         lifetime: Int = 30,
         size: Float = 1F,
         speed: Double = 0.3,
@@ -336,7 +347,8 @@ public object ParticleHelpers {
             val generic = GenericParticleOption(
                 pType = particleType,
                 colour = colour,
-                fade = fade,
+                fade = colourFade,
+                fadeOut = fadeOut,
                 lifetime = lifetime,
                 size = size,
                 setStaticSize = staticSize,
@@ -355,7 +367,8 @@ public object ParticleHelpers {
         spiralWidth: Double,
         spiralHeight: Double,
         colour: Int = 0,
-        fade: Int = colour,
+        colourFade: Int = colour,
+        fadeOut: Boolean = false,
         lifetime: Int = 30,
         size: Float = 1F,
         speed: Double = 0.3,
@@ -368,7 +381,8 @@ public object ParticleHelpers {
             val generic = GenericParticleOption(
                 pType = particleType,
                 colour = colour,
-                fade = fade,
+                fade = colourFade,
+                fadeOut = fadeOut,
                 lifetime = lifetime,
                 size = size,
                 setStaticSize = staticSize,
@@ -387,10 +401,11 @@ public object ParticleHelpers {
         start: Vec3,
         end: Vec3,
         colour: Int = 0,
-        fade: Int = colour,
+        colourFade: Int = colour,
+        fadeOut: Boolean = false,
         lifetime: Int = 30,
         size: Float = 1F,
-        speed: Double = 0.3,
+        colourTransition: Double = 8.0,
         staticSize: Boolean = false,
         rotationSpeed: Double = 0.0,
         particleMultiplier: Int = 1
@@ -401,11 +416,12 @@ public object ParticleHelpers {
             val generic = GenericParticleOption(
                 particleType,
                 colour = colour,
-                fade = fade,
+                fade = colourFade,
+                fadeOut = fadeOut,
                 lifetime = lifetime,
                 size = size,
                 setStaticSize = staticSize,
-                speed = speed,
+                speed = colourTransition,
                 animationType = ParticleStore.MOVE_TO,
                 rotation = rotationSpeed,
 
@@ -421,7 +437,8 @@ public object ParticleHelpers {
         pos: Vec3,
         radius: Double,
         colour: Int = 0,
-        fade: Int = colour,
+        colourFade: Int = colour,
+        fadeOut: Boolean = false,
         lifetime: Int = 30,
         size: Float = 1F,
         speed: Double = 0.3,
@@ -433,7 +450,8 @@ public object ParticleHelpers {
             val generic = GenericParticleOption(
                 particleType,
                 colour = colour,
-                fade = fade,
+                fade = colourFade,
+                fadeOut = fadeOut,
                 lifetime = lifetime,
                 size = size,
                 setStaticSize = staticSize,

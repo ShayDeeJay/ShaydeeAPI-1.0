@@ -25,7 +25,13 @@ public enum class Icons {
     INFORMATION,
     HINT,
     X,
-    IN_INVENTORY;
+    IN_INVENTORY,
+    CRAFTING,
+    ATTACHMENT,
+    BACK,
+    EXPAND,
+    SHRINK,
+    SLIDER_BUTTON;
 
     public fun icon(): ResourceLocation = Helpers.apiRes("textures/icons/${name.lowercase()}.png")
 

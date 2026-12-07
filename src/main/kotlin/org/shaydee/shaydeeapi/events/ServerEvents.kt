@@ -1,24 +1,14 @@
 package org.shaydee.shaydeeapi.events
 
-import ca.weblite.objc.Client
-import net.minecraft.advancements.critereon.MovementPredicate.speed
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
-import net.minecraft.util.RandomSource
 import net.neoforged.bus.api.SubscribeEvent
 import net.neoforged.neoforge.event.tick.LevelTickEvent
 import net.neoforged.neoforge.event.tick.PlayerTickEvent
 import org.shaydee.shaydeeapi.helpers.ColourHelpers
-import org.shaydee.shaydeeapi.helpers.ParticleHelpers.hoverParticle
 import org.shaydee.shaydeeapi.helpers.ParticleHelpers.moveToParticle
-import org.shaydee.shaydeeapi.helpers.ParticleHelpers.sendParticles
-import org.shaydee.shaydeeapi.helpers.ParticleHelpers.spiralParticle
-import org.shaydee.shaydeeapi.helpers.ParticleHelpers.standardParticle
-import org.shaydee.shaydeeapi.particle.GenericParticleOption
-import org.shaydee.shaydeeapi.particle.ParticleStore
 import org.shaydee.shaydeeapi.registry.ShaydeeAPIReg
-import kotlin.random.Random
 
 public class ServerEvents {
 
@@ -34,8 +24,8 @@ public class ServerEvents {
     public fun levelTickEvent(tickEvent: LevelTickEvent.Pre?) {
         val level = tickEvent?.level as? ServerLevel ?: return
 
-        val start = BlockPos.containing(8.0, -56.0, 8.0)
-        val endRange = BlockPos(8, -61, 8)
+        val start = BlockPos(8, -61, 8)
+        val endRange = BlockPos(8, -57, 4)
 
 //        level.spiralParticle(
 //            ShaydeeAPIReg.MAGIC_INFERNO,
@@ -48,19 +38,32 @@ public class ServerEvents {
 //            rotationSpeed = 0.2,
 //        )
 
-        if(level.gameTime % 30 == 0L){
+        level.moveToParticle(
+            ShaydeeAPIReg.SOFT,
+            start.center,
+            endRange.center,
+            size = 0.2F,
+            colour = ColourHelpers.cosmicPurple,
+            colourFade = ColourHelpers.sympathiserOrange,
+            fadeOut = true,
+            staticSize = false,
+            lifetime = 120
+        )
 
+//        if(level.gameTime % 30 == 0L){
+//
 //            level.standardParticle(
-//                ShaydeeAPIReg.ALTAR,
+//                ShaydeeAPIReg.SOFT,
 //                endRange.center,
 //                size = 0.1F,
 //                colour = ColourHelpers.headerColour,
-//                fade = ColourHelpers.negativeRed,
+//                colourFade = ColourHelpers.headerColour,
+//                fadeOut = true,
 //                staticSize = true,
 //                lifetime = 30,
 //                yOffset = 0.5
 //            )
-        }
+//        }
 
     }
 

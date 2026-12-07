@@ -1,0 +1,332 @@
+{
+  "dash_effect": {
+    "subtitles": "sounds.shaydeeapi.dash_effect",
+    "sounds": [
+      "shaydeeapi:dash_effect"
+    ]
+  },
+  "dash_effect_instant": {
+    "subtitles": "sounds.shaydeeapi.dash_effect_instant",
+    "sounds": [
+      "shaydeeapi:dash_effect_instant"
+    ]
+  },
+  "orb_create": {
+    "subtitles": "sounds.shaydeeapi.orb_create",
+    "sounds": [
+      "shaydeeapi:orb_create"
+    ]
+  },
+  "orb_fire": {
+    "subtitles": "sounds.shaydeeapi.orb_fire",
+    "sounds": [
+      "shaydeeapi:orb_fire"
+    ]
+  },
+  "ice_attach": {
+    "subtitles": "sounds.shaydeeapi.ice_attach",
+    "sounds": [
+      "shaydeeapi:ice_attach"
+    ]
+  },
+  "ice_explosion": {
+    "subtitles": "sounds.shaydeeapi.ice_explosion",
+    "sounds": [
+      "shaydeeapi:ice_explosion"
+    ]
+  },
+  "frost_aoe": {
+    "subtitles": "sounds.shaydeeapi.frost_aoe",
+    "sounds": [
+      "shaydeeapi:frost_aoe"
+    ]
+  },
+  "empower_ice_armour": {
+    "subtitles": "sounds.shaydeeapi.empower_ice_armour",
+    "sounds": [
+      "shaydeeapi:empower_ice_armour"
+    ]
+  },
+  "bolt": {
+    "subtitles": "sounds.shaydeeapi.bolt",
+    "sounds": [
+      "shaydeeapi:bolt"
+    ]
+  },
+  "timer": {
+    "subtitles": "sounds.shaydeeapi.timer",
+    "sounds": [
+      "shaydeeapi:timer"
+    ]
+  },
+  "explosion": {
+    "subtitles": "sounds.shaydeeapi.explosion",
+    "sounds": [
+      "shaydeeapi:explosion"
+    ]
+  },
+
+  "magic_explosion": {
+    "subtitles": "sounds.shaydeeapi.magic_explosion",
+    "sounds": [
+      "shaydeeapi:magic_explosion"
+    ]
+  },
+  "heal": {
+    "subtitles": "sounds.shaydeeapi.heal",
+    "sounds": [
+      "shaydeeapi:heal"
+    ]
+  },
+  "heal_effect": {
+    "subtitles": "sounds.shaydeeapi.heal_effect",
+    "sounds": [
+      "shaydeeapi:heal_effect"
+    ]
+  },
+  "select": {
+    "subtitles": "sounds.shaydeeapi.select",
+    "sounds": [
+      "shaydeeapi:select"
+    ]
+  },
+  "start_trial": {
+    "subtitles": "sounds.shaydeeapi.start_trial",
+    "sounds": [
+      "shaydeeapi:start_trial"
+    ]
+  },
+  "end_trial": {
+    "subtitles": "sounds.shaydeeapi.end_trial",
+    "sounds": [
+      "shaydeeapi:end_trial"
+    ]
+  },
+  "coin_sound": {
+    "subtitles": "sounds.shaydeeapi.coin_sound",
+    "sounds": [
+      "shaydeeapi:coin_sound"
+    ]
+  },
+  "sword_thud": {
+    "subtitles": "sounds.shaydeeapi.sword_thud",
+    "sounds": [
+      "shaydeeapi:sword_thud"
+    ]
+  },
+  "lootbox_idle": {
+    "subtitles": "sounds.shaydeeapi.lootbox_idle",
+    "sounds": [
+      "shaydeeapi:lootbox_idle"
+    ]
+  },
+  "lootbox_open": {
+    "subtitles": "sounds.shaydeeapi.lootbox_open",
+    "sounds": [
+      "shaydeeapi:lootbox_open"
+    ]
+  },
+  "coinbox_open": {
+    "subtitles": "sounds.shaydeeapi.coinbox_open",
+    "sounds": [
+      "shaydeeapi:coinbox_open"
+    ]
+  },
+  "unlock": {
+    "subtitles": "sounds.shaydeeapi.unlock",
+    "sounds": [
+      "shaydeeapi:unlock"
+    ]
+  },
+  "teleport": {
+    "subtitles": "sounds.shaydeeapi.teleport",
+    "sounds": [
+      "shaydeeapi:teleport"
+    ]
+  },
+  "suspend": {
+    "subtitles": "sounds.shaydeeapi.suspend",
+    "sounds": [
+      "shaydeeapi:suspend"
+    ]
+  },
+  "unlock_notification": {
+    "subtitles": "sounds.shaydeeapi.unlock_notification",
+    "sounds": [
+      "shaydeeapi:unlock_notification"
+    ]
+  },
+  "level_up": {
+    "subtitles": "sounds.shaydeeapi.level_up",
+    "sounds": [
+      "shaydeeapi:level_up"
+    ]
+  },
+  "reject": {
+    "subtitles": "sounds.shaydeeapi.reject",
+    "sounds": [
+      "shaydeeapi:reject"
+    ]
+  },
+  "upgrade_modifier": {
+    "subtitles": "sounds.shaydeeapi.upgrade_modifier",
+    "sounds": [
+      "shaydeeapi:upgrade_modifier"
+    ]
+  },
+  "fire_ability": {
+    "subtitles": "sounds.shaydeeapi.fire_ability",
+    "sounds": [
+      "shaydeeapi:fire_ability"
+    ]
+  },
+  "impact": {
+    "subtitles": "sounds.shaydeeapi.impact",
+    "sounds": [
+      "shaydeeapi:impact"
+    ]
+  },
+  "elemental_bullet": {
+    "subtitles": "sounds.shaydeeapi.elemental_bullet",
+    "sounds": [
+      "shaydeeapi:elemental_bullet"
+    ]
+  },
+  "mystic_ability": {
+    "subtitles": "sounds.shaydeeapi.mystic_ability",
+    "sounds": [
+      "shaydeeapi:mystic_ability"
+    ]
+  },
+  "set_active": {
+    "subtitles": "sounds.shaydeeapi.set_active",
+    "sounds": [
+      "shaydeeapi:set_active"
+    ]
+  },"quest_complete": {
+    "subtitles": "sounds.shaydeeapi.quest_complete",
+    "sounds": [
+      "shaydeeapi:quest_complete"
+    ]
+  },
+  "vitality_ability": {
+    "subtitles": "sounds.shaydeeapi.vitality_ability",
+    "sounds": [
+      "shaydeeapi:vitality_ability"
+    ]
+  },
+  "block": {
+    "subtitles": "sounds.shaydeeapi.block",
+    "sounds": [
+      "shaydeeapi:block"
+    ]
+  },
+  "crate_open": {
+    "subtitles": "sounds.shaydeeapi.crate_open",
+    "sounds": [
+      "shaydeeapi:crate_open"
+    ]
+  },
+  "levitate": {
+    "subtitles": "sounds.shaydeeapi.levitate",
+    "sounds": [
+      "shaydeeapi:levitate"
+    ]
+  },
+  "spell_sound": {
+    "subtitles": "sounds.shaydeeapi.spell_sound",
+    "sounds": [
+      "shaydeeapi:spell_sound"
+    ]
+  },
+  "can_open": {
+    "subtitles": "sounds.shaydeeapi.can_open",
+    "sounds": [
+      "shaydeeapi:can_open"
+    ]
+  },
+  "reroll": {
+    "subtitles": "sounds.shaydeeapi.reroll",
+    "sounds": [
+      "shaydeeapi:reroll"
+    ]
+  },
+  "loop": {
+    "subtitles": "sounds.shaydeeapi.loop",
+    "sounds": [
+      "shaydeeapi:loop"
+    ]
+  },
+  "rest": {
+    "subtitles": "sounds.shaydeeapi.rest",
+    "sounds": [
+      "shaydeeapi:rest"
+    ]
+  },
+  "boss": {
+    "subtitles": "sounds.shaydeeapi.boss",
+    "sounds": [
+      "shaydeeapi:boss"
+    ]
+  },
+  "increase_score": {
+    "subtitles": "sounds.shaydeeapi.increase_score",
+    "sounds": [
+      "shaydeeapi:increase_score"
+    ]
+  },
+  "quantum": {
+    "subtitles": "sounds.shaydeeapi.quantum",
+    "sounds": [
+      "shaydeeapi:quantum"
+    ]
+  },
+  "thud_1": {
+    "subtitles": "sounds.shaydeeapi.thud_1",
+    "sounds": [
+      "shaydeeapi:thud_1"
+    ]
+  },
+  "thud_2": {
+    "subtitles": "sounds.shaydeeapi.thud_2",
+    "sounds": [
+      "shaydeeapi:thud_2"
+    ]
+  },
+  "blink_1": {
+    "subtitles": "sounds.shaydeeapi.blink_1",
+    "sounds": [
+      "shaydeeapi:blink_1"
+    ]
+  },
+  "blink_2": {
+    "subtitles": "sounds.shaydeeapi.blink_2",
+    "sounds": [
+      "shaydeeapi:blink_2"
+    ]
+  },
+  "altar_complete": {
+    "subtitles": "sounds.shaydeeapi.altar_complete",
+    "sounds": [
+      "shaydeeapi:altar_complete"
+    ]
+  },
+  "large_sword": {
+    "subtitles": "sounds.shaydeeapi.large_sword",
+    "sounds": [
+      "shaydeeapi:large_sword"
+    ]
+  },
+  "sword_swoosh": {
+    "subtitles": "sounds.shaydeeapi.sword_swoosh",
+    "sounds": [
+      "shaydeeapi:sword_swoosh"
+    ]
+  },
+  "success": {
+    "subtitles": "sounds.shaydeeapi.success",
+    "sounds": [
+      "shaydeeapi:success"
+    ]
+  }
+}

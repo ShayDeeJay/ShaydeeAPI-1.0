@@ -1,7 +1,9 @@
 package org.shaydee.shaydeeapi.helpers
 
 import net.minecraft.advancements.CriteriaTriggers
+import net.minecraft.core.HolderLookup
 import net.minecraft.core.component.DataComponents
+import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
@@ -18,6 +20,7 @@ import net.minecraft.world.phys.Vec3
 import org.shaydee.shaydeeapi.helpers.ColourHelpers.getRgb
 import org.shaydee.shaydeeapi.helpers.SoundHelpers.getSoundWithPosition
 import org.shaydee.shaydeeapi.helpers.TextHelpers.withStyleComponent
+import kotlin.jvm.optionals.getOrElse
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
@@ -74,6 +77,24 @@ public object ItemHelpers {
     }
 
     @JvmStatic
+    public fun CompoundTag.putItem(itemStack: ItemStack, id: String, registries: HolderLookup.Provider) {
+        if(!itemStack.isEmpty) put(id, itemStack.save(registries))
+    }
+
+    @JvmStatic
+    public fun CompoundTag.getItem(id: String, registries: HolderLookup.Provider): ItemStack {
+        return ItemStack.parse(registries, getCompound(id)).getOrElse { ItemStack.EMPTY }
+    }
+
+    @JvmStatic
+    @JvmName("hurt_ext")
+    public fun ItemStack.setDurability(maxDamage: Int) {
+        set(DataComponents.MAX_DAMAGE, maxDamage)
+        set(DataComponents.MAX_STACK_SIZE, 1)
+        set(DataComponents.DAMAGE, 0)
+    }
+
+    @JvmStatic
     @JvmName("hurt_ext")
     public fun ItemStack.hurtAndKeepItem(
         damage: Int,
@@ -81,6 +102,14 @@ public object ItemHelpers {
         livingEntity: LivingEntity,
         chance: Int = 10
     ): Unit = hurtAndKeepItemChanced(this, damage, level, livingEntity, chance)
+
+    @JvmStatic
+    @JvmName("guaranteed")
+    public fun ItemStack.hurtAndKeepItem(
+        level: ServerLevel,
+        livingEntity: LivingEntity,
+        damage: Int,
+    ): Unit = hurtAndKeepItemGuaranteed(this, damage, level, livingEntity)
 
     @JvmStatic
     public fun throwNewItem(livingEntity: LivingEntity, itemStack: ItemStack) {
@@ -174,6 +203,41 @@ public object ItemHelpers {
         when{
             !itemStack.isDamageableItem -> return
             Random.nextInt(chance) != 0 -> return
+        }
+
+        var finalDamage = itemStack.item.damageItem(itemStack, damage, livingEntity) {}
+
+        if (finalDamage > 0 && level is ServerLevel) {
+            finalDamage = EnchantmentHelper.processDurabilityChange(level, itemStack, finalDamage)
+            if (finalDamage <= 0) return
+        }
+
+        if (finalDamage != 0 && livingEntity is ServerPlayer) {
+            CriteriaTriggers.ITEM_DURABILITY_CHANGED.trigger(
+                livingEntity,
+                itemStack,
+                itemStack.damageValue + finalDamage
+            )
+        }
+
+        itemStack.damageValue += finalDamage
+
+        if (stackDurability(itemStack) == 0) {
+            getSoundWithPosition(
+                level, livingEntity.position(), SoundEvents.ITEM_BREAK
+            )
+        }
+    }
+
+    @JvmStatic
+    public fun hurtAndKeepItemGuaranteed(
+        itemStack: ItemStack,
+        damage: Int,
+        level: Level,
+        livingEntity: LivingEntity
+    ) {
+        when{
+            !itemStack.isDamageableItem -> return
         }
 
         var finalDamage = itemStack.item.damageItem(itemStack, damage, livingEntity) {}

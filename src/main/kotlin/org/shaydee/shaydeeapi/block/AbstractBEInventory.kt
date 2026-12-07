@@ -8,6 +8,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket
 import net.minecraft.world.Containers
 import net.minecraft.world.SimpleContainer
 import net.minecraft.world.inventory.ContainerData
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -35,9 +36,9 @@ public abstract class AbstractBEInventory(
     public open fun setOutputSlots(): Int = 0
     public open fun getMaxSlotSizeOutput(): Int = 0
 
-    override fun applyImplicitComponents(componentInput: DataComponentInput) {
-        super.applyImplicitComponents(componentInput)
-    }
+    public open fun onContentsChanged() {}
+
+    public open fun validItem(slot: Int, stack: ItemStack): Boolean = true
 
     public override fun onDataPacket(net: Connection, pkt: ClientboundBlockEntityDataPacket, provider: HolderLookup.Provider) {
         super.onDataPacket(net, pkt, provider)
@@ -64,14 +65,17 @@ public abstract class AbstractBEInventory(
     }
 
     public fun setStackHandler(slots: Int, slotStackLimit: Int): ItemStackHandler {
+
         return object : ItemStackHandler(slots) {
+            public override fun getSlotLimit(slot: Int): Int = getMaxSlotSizeInput()
+
+            public override fun isItemValid(slot: Int, stack: ItemStack): Boolean = validItem(slot, stack)
+
             public override fun onContentsChanged(slot: Int) {
+                onContentsChanged()
                 sendBlockUpdate(level, worldPosition, blockState) { setChanged() }
             }
 
-            public override fun getSlotLimit(slot: Int): Int {
-                return getMaxSlotSizeInput()
-            }
         }
     }
 

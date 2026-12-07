@@ -12,11 +12,11 @@ import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.network.codec.ByteBufCodecs
 import net.minecraft.network.codec.StreamCodec
 import net.minecraft.world.level.block.Rotation
-
 public data class GenericParticleOption(
     val pType: ParticleType<*>,
     val colour: Int = 0,
     val fade: Int = 0,
+    val fadeOut: Boolean = false,
     val lifetime: Int,
     val size: Float,
     val setStaticSize: Boolean,
@@ -38,6 +38,7 @@ public data class GenericParticleOption(
                     TYPE_STREAM_CODEC.encode(buf as RegistryFriendlyByteBuf, option.pType)
                     buf.writeInt(option.colour)
                     buf.writeInt(option.fade)
+                    buf.writeBoolean(option.fadeOut)
                     buf.writeInt(option.lifetime)
                     buf.writeFloat(option.size)
                     buf.writeBoolean(option.setStaticSize)
@@ -50,6 +51,7 @@ public data class GenericParticleOption(
                         TYPE_STREAM_CODEC.decode(buf as RegistryFriendlyByteBuf),
                         buf.readInt(),
                         buf.readInt(),
+                        buf.readBoolean(),
                         buf.readInt(),
                         buf.readFloat(),
                         buf.readBoolean(),
@@ -66,6 +68,7 @@ public data class GenericParticleOption(
                     BuiltInRegistries.PARTICLE_TYPE.byNameCodec().fieldOf("type").forGetter(GenericParticleOption::pType),
                     Codec.INT.fieldOf("colour").forGetter(GenericParticleOption::colour),
                     Codec.INT.fieldOf("fade").forGetter(GenericParticleOption::fade),
+                    Codec.BOOL.fieldOf("fadeOut").forGetter(GenericParticleOption::fadeOut),
                     Codec.INT.fieldOf("lifetime").forGetter(GenericParticleOption::lifetime),
                     Codec.FLOAT.fieldOf("size").forGetter(GenericParticleOption::size),
                     Codec.BOOL.fieldOf("setStaticSize").forGetter(GenericParticleOption::setStaticSize),

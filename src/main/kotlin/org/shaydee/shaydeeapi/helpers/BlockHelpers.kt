@@ -5,6 +5,8 @@ import net.minecraft.core.Direction
 import net.minecraft.core.particles.BlockParticleOption
 import net.minecraft.core.particles.ParticleTypes
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.nbt.ListTag
+import net.minecraft.nbt.Tag
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
@@ -27,13 +29,10 @@ import net.minecraft.world.level.block.DropExperienceBlock
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.properties.BlockStateProperties
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf
-import net.minecraft.world.level.levelgen.SurfaceRules.state
 import net.minecraft.world.level.storage.loot.LootParams
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
-import net.neoforged.fml.ModList
-import net.neoforged.neoforge.capabilities.Capabilities
 import net.neoforged.neoforge.capabilities.Capabilities.ItemHandler
 import net.neoforged.neoforge.items.IItemHandler
 import net.neoforged.neoforge.items.ItemHandlerHelper
@@ -43,6 +42,44 @@ import org.apache.commons.lang3.tuple.Pair
 import java.util.*
 
 public object BlockHelpers {
+
+    @JvmStatic
+    public fun CompoundTag.savePosList(id: String, posList: List<BlockPos>) {
+        val list = ListTag()
+        posList.forEach {
+            val posTag = CompoundTag()
+            saveBlockPosNBT(posTag, it)
+            list.add(posTag)
+        }
+        put(id, list)
+    }
+
+    @JvmStatic
+    public fun CompoundTag.loadPosList(id: String): MutableList<BlockPos> {
+        val users = mutableListOf<BlockPos>()
+        val list = getList(id, Tag.TAG_COMPOUND.toInt())
+        for (i in list.indices) {
+            val pos = loadBlockPosNBT(list.getCompound(i))
+            users.add(pos)
+        }
+        return users
+    }
+
+    @JvmStatic
+    public fun CompoundTag.getBlockPos(id: String = "block_pos"): BlockPos {
+        val returnLocation = getCompound(id)
+        return BlockPos(returnLocation.getInt("x"), returnLocation.getInt("y"), returnLocation.getInt("z"))
+    }
+
+    @JvmStatic
+    public fun CompoundTag.putBlockPos(returnLocation: BlockPos, id: String = "block_pos") {
+        val bPos = CompoundTag()
+        bPos.putInt("x", returnLocation.x)
+        bPos.putInt("y", returnLocation.y)
+        bPos.putInt("z", returnLocation.z)
+        put(id, bPos)
+    }
+
 
     @JvmStatic
     public fun loadBlockPosNBT(tag: CompoundTag): BlockPos {
@@ -168,7 +205,16 @@ public object BlockHelpers {
     }
 
     @JvmStatic
-    private fun collectOrDrop(entity: LivingEntity?, autoCollect: Boolean, item: ItemEntity, level: Level) {
+    public fun collectOrDrop(entity: LivingEntity?, autoCollect: Boolean, item: ItemEntity, level: Level) {
+        if (autoCollect) {
+            if(entity is Player) handlePlayerPickup(item, entity)
+        } else {
+            level.addFreshEntity(item)
+        }
+    }
+
+    @JvmStatic
+    public fun collectOrDrop(pos: BlockPos,     entity: LivingEntity?, autoCollect: Boolean, item: ItemEntity, level: Level) {
         if (autoCollect) {
             if(entity is Player) handlePlayerPickup(item, entity)
         } else {
@@ -327,6 +373,40 @@ public object BlockHelpers {
 
             else -> false
         }
+    }
+
+    @JvmStatic
+    public fun externalOutputInventory(pos: BlockPos, direction: Direction, level: Level, sourceStack: ItemStack): Boolean {
+        val getPos = pos.relative(direction)
+
+        if(level.getBlockEntity(getPos) == null) return false
+        val itemHandler = level.getCapability(ItemHandler.BLOCK, getPos, direction) ?: return false
+
+        var remaining = sourceStack.copy()
+        val originalCount = remaining.count
+
+        for (i in 0..<itemHandler.slots) {
+            val slotStack = itemHandler.getStackInSlot(i)
+            if (!slotStack.isEmpty && ItemStack.isSameItemSameComponents(slotStack, remaining)) {
+                remaining = itemHandler.insertItem(i, remaining, false)
+                if (remaining.isEmpty) break
+            }
+        }
+
+        for (i in 0 until itemHandler.slots) {
+            if (remaining.isEmpty) break
+            if (itemHandler.getStackInSlot(i).isEmpty) {
+                remaining = itemHandler.insertItem(i, remaining, false)
+            }
+        }
+
+        val inserted = originalCount - remaining.count
+        if (inserted > 0) {
+            sourceStack.shrink(inserted)
+            return true
+        }
+
+        return false
     }
 
     @JvmStatic

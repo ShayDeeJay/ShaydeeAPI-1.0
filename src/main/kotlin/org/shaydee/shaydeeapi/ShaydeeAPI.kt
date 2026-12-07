@@ -12,6 +12,7 @@ import org.apache.logging.log4j.LogManager
 import org.apache.logging.log4j.Logger
 import org.shaydee.shaydeeapi.events.ServerEvents
 import org.shaydee.shaydeeapi.registry.ShaydeeAPIReg
+import org.shaydee.shaydeeapi.registry.SoundReg
 import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
 
 @Mod(ShaydeeAPI.ID)
@@ -25,7 +26,10 @@ public class ShaydeeAPI{
     init {
         LOGGER.log(Level.INFO, "Initializing ShaydeeAPI!")
         ShaydeeAPIReg.PARTICLE_REGISTRY.register(MOD_BUS)
+        SoundReg.SOUND_EVENTS.register(MOD_BUS)
+
 //        EVENT_BUS.register(ServerEvents())
+
     }
 
     public fun onClientSetup(event: FMLClientSetupEvent) {

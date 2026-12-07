@@ -9,6 +9,7 @@ import net.minecraft.client.gui.GuiGraphics
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.TagEntry.element
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.levelgen.Column.line
 import org.lwjgl.glfw.GLFW
 import org.shaydee.shaydeeapi.client.Icons
@@ -38,6 +39,15 @@ public object ClientHelpers {
     public fun isMousePressed(mc: Minecraft, key: Int): Boolean {
         val handle = mc.window.window
         return GLFW.glfwGetMouseButton(handle,  key) == GLFW.GLFW_PRESS
+    }
+    
+    /**
+     * Used to find the center of the screen
+     * */
+    @JvmStatic
+    public fun GuiGraphics.centerAlignment(){
+        vLine(centerX(), 0, guiHeight(), -1)
+        hLine(0, guiWidth(), centerY(), -1)
     }
 
     @JvmStatic
@@ -107,6 +117,20 @@ public object ClientHelpers {
         font: Font = Minecraft.getInstance().font,
     ) {
         renderTooltip(font, components.toList(), Optional.empty(), posX, posY)
+    }
+
+    public fun GuiGraphics.renderTooltipFromPos(
+        mouseX: Int,
+        mouseY: Int,
+        x1: Int,
+        y1: Int,
+        font: Font,
+        item: ItemStack,
+        itemSize: Int = 16
+    ) {
+        if (mouseX >= x1 && mouseX < x1 + itemSize && mouseY >= y1 && mouseY < y1 + itemSize) {
+            renderTooltip(font, item, mouseX, mouseY)
+        }
     }
 
     @JvmStatic

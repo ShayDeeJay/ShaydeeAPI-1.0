@@ -48,6 +48,12 @@ public object ShaydeeAPIReg {
     public val ALTAR: ParticleType<GenericParticleOption> by
     register("altar", Companion.MAP_CODEC, Companion.STREAM_CODEC)
 
+    public val BUBBLE: ParticleType<GenericParticleOption> by
+    register("bubble", Companion.MAP_CODEC, Companion.STREAM_CODEC)
+
+    public val BUBBLE_POP: ParticleType<GenericParticleOption> by
+    register("bubble_pop", Companion.MAP_CODEC, Companion.STREAM_CODEC)
+
 //    public val MAGIC_INFERNO: DeferredHolder<ParticleType<*>, out ParticleType<GenericParticleOption>> =
 //    register("magic_inferno", Companion.MAP_CODEC, Companion.STREAM_CODEC)
 //

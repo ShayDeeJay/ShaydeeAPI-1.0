@@ -85,6 +85,7 @@ public open class GenericParticle(
                     this.speedUpWhenYMotionIsBlocked = true
                     oRoll = roll
                     this.roll += type.rotation.toFloat()
+                    alpha = if(type.fadeOut) 1f - (age.toFloat() / lifetime.toFloat()) else 1F
                 }
             }
 
@@ -118,7 +119,9 @@ public open class GenericParticle(
                 public val xStart: Double = x
                 public val yStart: Double = y
                 public val zStart: Double = z
-
+                private var fadeR = 0f
+                private var fadeG = 0f
+                private var fadeB = 0f
                 init {
                     alpha = lifetimeAlpha.startAlpha()
                     xd = xSpeed
@@ -130,11 +133,14 @@ public open class GenericParticle(
                     this.x = xo
                     this.y = yo
                     this.z = zo
-                    quadSize = 0.1f * (random.nextFloat() * 0.5f + 0.2f)
-                    val f = random.nextFloat() * 0.6f + 0.4f
-                    rCol = f
-                    gCol = f
-                    bCol = f
+
+                    val rgb = type.fade
+                    fadeR = ((type.fade shr 16) and 0xFF) / 255f
+                    fadeG = ((type.fade shr 8) and 0xFF) / 255f
+                    fadeB = (type.fade and 0xFF) / 255f
+
+                    this.setColor(type.colour)
+
                     hasPhysics = false
                     lifetime = (Random.nextDouble() * 10.0).toInt() + 30
                 }
@@ -153,6 +159,7 @@ public open class GenericParticle(
                     xo = this.x
                     yo = this.y
                     zo = this.z
+
                     if (age++ >= lifetime) {
                         remove()
                     } else {
@@ -162,25 +169,26 @@ public open class GenericParticle(
                         f1 *= f1
                         f1 *= f1
                         this.x = xStart + xd * f
-                        this.y = yStart + yd * f - (f1 * 1.2f)
+                        this.y = yStart + yd * f - (f1 * 1.2F)
                         this.z = zStart + zd * f
-                        quadSize = type.size / 2 * f
+
+                        val progress = (age.toFloat() / lifetime.toFloat()) / type.speed.toInt()
+                        rCol += (fadeR - rCol) * progress
+                        gCol += (fadeG - gCol) * progress
+                        bCol += (fadeB - bCol) * progress
+
+                        quadSize = if (type.setStaticSize) type.size else type.size / 2 * f
+
                     }
                     speedUpWhenYMotionIsBlocked = true
 
                     oRoll = roll
                     this.roll += type.rotation.toFloat()
+                    alpha = if(type.fadeOut) 1f - (age.toFloat() / lifetime.toFloat()) else 1F
                 }
             }
 
-            if (type.setStaticSize) {
-                genericParticle.quadSize = type.size
-            } else {
-                genericParticle.quadSize *= type.size
-            }
-
             genericParticle.alpha = 1f
-            setColour(type, genericParticle)
             genericParticle.lifetime = type.lifetime
             return genericParticle
         }
@@ -228,6 +236,7 @@ public open class GenericParticle(
                     if (!type.setStaticSize) this.quadSize *= 0.95f
                     oRoll = roll
                     this.roll += type.rotation.toFloat()
+                    alpha = if(type.fadeOut) 1f - (age.toFloat() / lifetime.toFloat()) else 1F
                 }
             }
 
@@ -297,6 +306,8 @@ public open class GenericParticle(
 
                     oRoll = roll
                     this.roll += type.rotation.toFloat()
+                    alpha = if(type.fadeOut) 1f - (age.toFloat() / lifetime.toFloat()) else 1F
+
                 }
             }
 
